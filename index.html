@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaneui Jung — Sogang University</title>
+<meta name="description" content="Undergraduate researcher at Sogang University working on amine-functionalized adsorbents for critical-metal recovery from spent lithium-ion batteries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{
+  --bg:#F6F8F7; --surface:#FFFFFF; --ink:#14201C; --ink-2:#4A5A55;
+  --rule:#DDE3E1; --ni:#1E7A5A; --co:#A8365C; --mn:#8A5E17;
+  --accent:var(--ni);
+  --sans:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1412; --surface:#151D1A; --ink:#E8EDEB; --ink-2:#93A29D;
+    --rule:#26302D; --ni:#4FD1A0; --co:#F0729B; --mn:#E0A94E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1412; --surface:#151D1A; --ink:#E8EDEB; --ink-2:#93A29D;
+  --rule:#26302D; --ni:#4FD1A0; --co:#F0729B; --mn:#E0A94E;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--serif); font-size:17px; line-height:1.65;
+  font-synthesis-weight:none;
+}
+.wrap{max-width:50rem; margin:0 auto; padding:clamp(3rem,9vw,6rem) clamp(1.25rem,5vw,2.5rem) 4rem}
+
+/* ---- masthead ---- */
+.mast{display:flex; flex-direction:column; gap:1.25rem; padding-bottom:2.5rem}
+h1{
+  font-family:var(--sans); font-weight:700;
+  font-size:clamp(2.3rem,6.5vw,3.4rem); line-height:1.02;
+  letter-spacing:-.035em; margin:0; text-wrap:balance;
+}
+.role{
+  font-family:var(--mono); font-size:.8rem; font-weight:500;
+  letter-spacing:.06em; color:var(--ink-2); margin:0;
+}
+.role b{color:var(--ink); font-weight:500}
+.lede{margin:0; max-width:38em; font-size:1.09rem}
+.lede em{font-style:italic; color:var(--ink)}
+
+.links{display:flex; flex-wrap:wrap; gap:1.25rem; font-family:var(--mono); font-size:.8rem}
+a{color:var(--accent); text-decoration-thickness:1px; text-underline-offset:.22em}
+a:hover{color:var(--ink)}
+a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+
+/* ---- ion tiles: the three target metals ---- */
+.ions{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:.75rem; margin:.75rem 0 0; max-width:26rem;
+}
+.ion{
+  background:var(--surface); border:1px solid var(--rule);
+  padding:.7rem .75rem .6rem; display:flex; flex-direction:column; gap:.15rem;
+  font-family:var(--mono);
+}
+.ion .z{font-size:.68rem; color:var(--ink-2)}
+.ion .sym{
+  font-family:var(--sans); font-weight:600; font-size:1.75rem;
+  line-height:1; letter-spacing:-.02em;
+}
+.ion .name{font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2)}
+.ion .mass{font-size:.68rem; color:var(--ink-2); font-variant-numeric:tabular-nums}
+.ion.ni .sym{color:var(--ni)} .ion.ni{border-bottom:2px solid var(--ni)}
+.ion.co .sym{color:var(--co)} .ion.co{border-bottom:2px solid var(--co)}
+.ion.mn .sym{color:var(--mn)} .ion.mn{border-bottom:2px solid var(--mn)}
+.ions-cap{
+  font-family:var(--mono); font-size:.72rem; color:var(--ink-2);
+  margin:.65rem 0 0; max-width:26rem; line-height:1.5;
+}
+
+/* ---- sections ---- */
+section{border-top:1px solid var(--rule); padding-top:1.75rem; margin-top:2.75rem}
+.label{
+  font-family:var(--mono); font-size:.7rem; font-weight:500;
+  text-transform:uppercase; letter-spacing:.16em; color:var(--ink-2);
+  margin:0 0 1.5rem;
+}
+p{margin:0 0 1rem; max-width:38em}
+p:last-child{margin-bottom:0}
+
+/* ---- entries: mono margin rail, like a lab notebook ---- */
+.entry{display:grid; gap:.55rem; padding-bottom:2.25rem}
+.entry:last-child{padding-bottom:0}
+@media (min-width:44rem){
+  .entry{grid-template-columns:8rem 1fr; column-gap:2rem; gap:0}
+  .meta{grid-row:1/span 3}
+}
+.meta{
+  font-family:var(--mono); font-size:.72rem; line-height:1.7;
+  color:var(--ink-2); font-variant-numeric:tabular-nums;
+}
+.meta span{display:block}
+.meta .award{color:var(--mn)}
+h3{
+  font-family:var(--sans); font-weight:600; font-size:1.13rem;
+  letter-spacing:-.012em; margin:0 0 .4rem; line-height:1.3;
+}
+.entry p{font-size:1rem; margin-bottom:.6rem}
+
+/* ---- stack ---- */
+.stack{
+  font-family:var(--mono); font-size:.78rem; line-height:1.9;
+  color:var(--ink-2); columns:2; column-gap:2rem; max-width:34rem;
+}
+.stack b{color:var(--ink); font-weight:500}
+@media (max-width:32rem){ .stack{columns:1} }
+
+footer{
+  border-top:1px solid var(--rule); margin-top:3.5rem; padding-top:1.5rem;
+  font-family:var(--mono); font-size:.72rem; color:var(--ink-2);
+  display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; justify-content:space-between;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <h1>Chaneui Jung</h1>
+    <p class="role">Undergraduate researcher · <b>Green Sustainable Separation Lab</b> · Sogang University</p>
+    <p class="lede">
+      I work on amine-functionalized adsorbents that pull nickel, cobalt, and manganese
+      back out of spent lithium-ion battery leachate. The interesting problem is
+      <em>selectivity</em>: the leachate is a crowded, acidic mixture, and the value is
+      in taking three ions out of it and leaving the rest behind.
+    </p>
+
+    <div class="ions" role="list" aria-label="Target metal ions">
+      <div class="ion ni" role="listitem">
+        <span class="z">28</span><span class="sym">Ni</span>
+        <span class="name">Nickel</span><span class="mass">58.69</span>
+      </div>
+      <div class="ion co" role="listitem">
+        <span class="z">27</span><span class="sym">Co</span>
+        <span class="name">Cobalt</span><span class="mass">58.93</span>
+      </div>
+      <div class="ion mn" role="listitem">
+        <span class="z">25</span><span class="sym">Mn</span>
+        <span class="name">Manganese</span><span class="mass">54.94</span>
+      </div>
+    </div>
+    <p class="ions-cap">Recovery targets in cathode leachate. Binding falls off as amine
+      order rises — Ni(II) log K₁ drops from 2.73 for free NH₃ to 1.47 for a secondary
+      amine — so the ligand architecture, not just its density, decides what you get back.</p>
+
+    <div class="links">
+      <a href="https://github.com/steven0224-glitch">github.com/steven0224-glitch</a>
+      <!-- 연락처 넣으려면 아래 주석 해제하고 주소 입력
+      <a href="mailto:주소@example.com">email</a> -->
+    </div>
+  </header>
+
+  <section>
+    <h2 class="label">Research</h2>
+    <p>
+      Spent batteries are the richest cobalt and nickel ore most countries have, and the
+      recovery step is where the economics usually break. Our group designs polymer
+      adsorbents carrying amine and hydroxyl groups and studies how the amine order —
+      primary, secondary, tertiary — changes what the material actually captures. The
+      effect is not monotonic: the ordering that favors cationic coordination reverses
+      for anionic metal species, because a different mechanism takes over.
+    </p>
+    <p>
+      Most of my day is the unglamorous half of that: run-sheets, solubility screens,
+      and keeping the group's literature base honest.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="label">Selected work</h2>
+
+    <div class="entry">
+      <div class="meta">
+        <span>6 months</span><span>team of 5</span><span>team lead</span>
+        <span class="award">Excellence Award</span>
+      </div>
+      <div>
+        <h3>Community perception around industrial plant sites</h3>
+        <p>
+          An industry–academia project with POSCO Holdings on how people living next to
+          industrial facilities actually see them. We interviewed 15 residents on site,
+          then 5 plant managers and 5 workers for the other side of the fence, and ran an
+          online survey that reached 400 respondents.
+        </p>
+        <p>
+          I led the team: set the direction early, split the work, and held the schedule.
+          The hard part was never the research — it was getting five people with five
+          different pictures of the deliverable to converge on one.
+        </p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta">
+        <span>274 papers</span><span>every DOI verified</span><span>group reference base</span>
+      </div>
+      <div>
+        <h3>Systematic review of amine-functionalized recovery</h3>
+        <p>
+          A screening pipeline built with Claude Code: abstracts checked against inclusion
+          criteria so reading time went only to what survived, every DOI cross-checked
+          against the resolved record before entry, and full text read for anything I made
+          a judgment call on. The library it produced is still what the group works from.
+        </p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta">
+        <span>3 agents</span><span>Korean-language</span><span>writer ≠ auditor</span>
+      </div>
+      <div>
+        <h3>Multi-agent editing pipeline</h3>
+        <p>
+          One agent detects the patterns that make Korean text read as machine-written, a
+          second rewrites only those spans, and a third audits the rewrite against the
+          original to confirm no fact, figure, or claim moved. Separating the writer from
+          the auditor turned out to matter more than any single prompt.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="label">Working with</h2>
+    <div class="stack">
+      <b>Claude Code</b> — custom skills, hooks, subagents<br>
+      <b>RDKit</b> — structures, conformers, MMFF94<br>
+      <b>Zotero</b> — reference and PDF management<br>
+      <b>Python</b> — pandas, matplotlib<br>
+      <b>Obsidian</b> — research notes<br>
+      <b>LaTeX</b> — manuscripts and posters
+    </div>
+  </section>
+
+  <footer>
+    <span>Chaneui Jung · Seoul, Korea</span>
+    <span>Sogang University</span>
+  </footer>
+
+</div>
+</body>
+</html>
